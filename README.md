@@ -1,5 +1,7 @@
 # CampusMeet-Mobile
 
+[![Mobile CI](https://github.com/fpmi-hci-2026/CampusMeet-Mobile/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fpmi-hci-2026/CampusMeet-Mobile/actions/workflows/ci.yml)
+
 ## Project Name
 
 **CampusMeet-Mobile** — мобильное приложение CampusMeet для участников и волонтёров ФПМИ БГУ (iOS, Android, web-превью). Лабораторная работа №8 по ПЧМИ, 2026–2027.
@@ -56,6 +58,17 @@ Android-эмулятор обращается к API на хосте через 
 ## CI
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml): `quality` (ESLint, tsc, Vitest, expo-doctor, Semgrep, SonarCloud при `SONAR_TOKEN`) → `bundle` (iOS/Android Hermes + web-артефакт) → `eas` (APK из `main`, если задан `EXPO_TOKEN`).
+
+## Тестирование (ЛР9)
+
+| Команда | Что делает |
+|:--|:--|
+| `npm run test:coverage` | Vitest: офлайн-проверка билетов и очередь сканов, валидация, форматирование; покрытие ≥ 60 % (факт 100 % строк) |
+| `npm run export:web` | web-сборка в `dist/` (`EXPO_PUBLIC_API_BASE_URL` — адрес API) |
+| `npm run e2e` | Playwright на web-сборке 375×812, Android Chromium (Pixel 7); `WEBKIT=1` — ещё iPhone WebKit |
+| `npm run e2e:headed` / `npm run e2e:report` | видимый браузер / HTML-отчёт |
+
+Экраны описаны как Page Objects в `e2e/screens`, сценарии M-01…M-13 — в `e2e/specs/mobile.spec.ts` (афиша, офлайн-кеш, вход, запись и QR, вкладки, тач-цели). Найден и исправлен BUG-09: react-native-web не выводил `accessibilityState`, теперь используются `aria-*`. Сканер камерой, SecureStore и жесты проверяются вручную на APK по чек-листу (`CampusMeet-Web/docs/testing/checklists.md`).
 
 ## Sub modules
 
