@@ -46,7 +46,7 @@ export default function CatalogueScreen() {
             <Pressable
               key={value || 'all'}
               accessibilityRole="radio"
-              accessibilityState={{ selected: active }}
+              aria-checked={active}
               onPress={() => setType(value)}
               style={[styles.chip, { borderColor: active ? c.inverse : c.lineStrong, backgroundColor: active ? c.inverse : 'transparent' }]}>
               <Text style={{ color: active ? c.onInverse : c.text, fontWeight: '500' }}>{value ? typeLabels[value] : 'Все'}</Text>

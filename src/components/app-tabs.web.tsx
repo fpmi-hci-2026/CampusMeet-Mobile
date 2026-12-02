@@ -16,7 +16,7 @@ function TabButton({ isFocused, label, icon, ref, ...props }: TabTriggerSlotProp
   const c = usePalette();
   const color = isFocused ? c.text : c.textTertiary;
   return (
-    <Pressable ref={ref as never} {...props} accessibilityRole="tab" accessibilityState={{ selected: !!isFocused }} style={styles.tab}>
+    <Pressable ref={ref as never} {...props} accessibilityRole="tab" aria-selected={!!isFocused} style={styles.tab}>
       <SymbolView name={{ web: icon as never }} size={24} tintColor={color} />
       <Text style={[styles.label, { color, fontWeight: isFocused ? '700' : '500' }]}>{label}</Text>
     </Pressable>

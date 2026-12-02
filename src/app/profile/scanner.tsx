@@ -73,7 +73,7 @@ export default function ScannerScreen() {
             <Pressable
               key={e.id}
               accessibilityRole="radio"
-              accessibilityState={{ selected }}
+              aria-checked={selected}
               onPress={() => setEventId(e.id)}
               style={[styles.chip, { backgroundColor: selected ? c.inverse : 'transparent', borderColor: selected ? c.inverse : c.lineStrong }]}>
               <Text numberOfLines={1} style={{ color: selected ? c.onInverse : c.text, fontWeight: '600' }}>
