@@ -34,7 +34,9 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/react": "~19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3",
@@ -45,11 +47,16 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "eslint src tests",
+    "lint": "eslint src tests e2e",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "export:web": "expo export --platform web",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "e2e:ios": "WEBKIT=1 playwright test --project=ios-webkit",
+    "e2e:headed": "playwright test --headed",
+    "e2e:report": "playwright show-report"
   },
   "private": true,
   "description": "CampusMeet Mobile — Expo-приложение: афиша, QR-пропуск офлайн, личная программа и сканер волонтёра"

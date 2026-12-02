@@ -44,3 +44,9 @@ example
 
 # env
 .env
+
+# Lab 9 test reports
+playwright-report/
+test-results/
+reports/
+coverage/

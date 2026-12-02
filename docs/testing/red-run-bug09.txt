@@ -1,0 +1,23 @@
+# Красный прогон e2e мобильного приложения до исправления BUG-09 (2026-12-02 03:44, android-chromium + ios-webkit)
+  ✘   2 [android-chromium] › e2e/specs/mobile.spec.ts:34:3 › Афиша › M-03 чип формата выбирается и показывает только хакатоны (12.3s)
+  ✘  11 [android-chromium] › e2e/specs/mobile.spec.ts:121:3 › Навигация › M-11 нижние вкладки: переход и выбранная вкладка (12.3s)
+  ✘  16 [ios-webkit] › e2e/specs/mobile.spec.ts:34:3 › Афиша › M-03 чип формата выбирается и показывает только хакатоны (12.4s)
+  ✘  23 [ios-webkit] › e2e/specs/mobile.spec.ts:121:3 › Навигация › M-11 нижние вкладки: переход и выбранная вкладка (11.1s)
+    Error: expect(locator).toBeChecked() failed
+    Expected: checked
+    Received: unchecked
+    test-results/mobile-Афиша-M-03-чип-форм-8384c--показывает-только-хакатоны-android-chromium/test-failed-1.png
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "true"
+    Received: ""
+    test-results/mobile-Навигация-M-11-нижн-8bfa7-переход-и-выбранная-вкладка-android-chromium/test-failed-1.png
+    Error: expect(locator).toBeChecked() failed
+    Expected: checked
+    Received: unchecked
+    test-results/mobile-Афиша-M-03-чип-форм-8384c--показывает-только-хакатоны-ios-webkit/test-failed-1.png
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "true"
+    Received: ""
+    test-results/mobile-Навигация-M-11-нижн-8bfa7-переход-и-выбранная-вкладка-ios-webkit/test-failed-1.png
+  4 failed
+  22 passed (30.1s)
