@@ -161,7 +161,7 @@ export default function EventScreen() {
                   <Pressable
                     onPress={() => toggle(item)}
                     accessibilityRole="button"
-                    accessibilityState={{ selected: item.in_my_schedule }}
+                    aria-pressed={item.in_my_schedule}
                     accessibilityLabel={item.in_my_schedule ? `Убрать «${item.title}» из программы` : `Добавить «${item.title}» в программу`}
                     hitSlop={8}
                     style={styles.star}>

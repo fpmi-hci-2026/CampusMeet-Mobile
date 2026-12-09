@@ -33,7 +33,8 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!off, busy: !!loading }}
+      aria-disabled={!!off}
+      aria-busy={!!loading}
       disabled={off}
       style={({ pressed }) => [styles.button, { backgroundColor: bg, borderColor: border, opacity: off ? 0.55 : pressed ? 0.8 : 1 }, style]}
       {...rest}>

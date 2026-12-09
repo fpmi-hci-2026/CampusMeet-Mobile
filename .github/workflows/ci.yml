@@ -1,8 +1,9 @@
-# CampusMeet-Mobile CI (Lab 8): quality gate + tests → JS bundles for iOS/Android/Web (+ optional EAS build).
+# CampusMeet-Mobile CI (Lab 9): quality gate + unit tests with coverage → E2E of the web build at 375×812
+# (Android Chromium + iPhone WebKit) against the API container → JS bundles → optional EAS build.
 name: Mobile CI
 on:
   push:
-    branches: [main, develop, lab8]
+    branches: [main, develop, lab8, lab9]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -29,7 +30,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - name: Unit tests with coverage (fails below 60 %)
+        run: npm run test:coverage
       - name: Expo doctor (SDK-compatible dependency versions)
         run: npx expo-doctor
       - name: Semgrep SAST (blocking)
@@ -43,9 +45,58 @@ jobs:
             -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
             -Dsonar.qualitygate.wait=true
 
+  e2e:
+    name: E2E mobile web build 375×812 (Android Chromium + iPhone WebKit)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Pick the CampusMeet-Server branch (same name if it exists, else main)
+        id: server
+        env:
+          BRANCH: ${{ vars.SERVER_REF || github.head_ref || github.ref_name }}
+        run: |
+          branch="$BRANCH"
+          if git ls-remote --exit-code --heads https://github.com/fpmi-hci-2026/CampusMeet-Server.git "$branch" > /dev/null; then echo "ref=$branch" >> "$GITHUB_OUTPUT"; else echo "ref=main" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: fpmi-hci-2026/CampusMeet-Server
+          ref: ${{ steps.server.outputs.ref }}
+          path: server
+      - name: Start API container (SQLite inside)
+        run: |
+          docker build -t campusmeet-api server
+          docker run -d --name api -p 8000:8000 -e CAMPUSMEET_JWT_SECRET=ci-mobile-e2e-0123456789abcdef -e CAMPUSMEET_CORS_ORIGINS='*' campusmeet-api
+          for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/v1/health && exit 0; sleep 1; done
+          docker logs api; exit 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Web build pointing at the API container
+        run: npx expo export --platform web --output-dir dist
+        env:
+          EXPO_PUBLIC_API_BASE_URL: http://127.0.0.1:8000/api/v1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Playwright (fails the job on any failed test)
+        run: npx playwright test
+        env:
+          WEBKIT: "1"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-e2e-report
+          path: |
+            playwright-report
+            reports
+            test-results
+          retention-days: 14
+
   bundle:
     name: Bundles iOS / Android / Web
-    needs: quality
+    needs: [quality, e2e]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
