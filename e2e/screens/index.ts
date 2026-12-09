@@ -5,7 +5,6 @@ import { test, type Locator, type Page } from "@playwright/test";
  * React Native Web переводит accessibilityRole / accessibilityLabel в ARIA, поэтому локаторы те же,
  * что увидит VoiceOver/TalkBack: роли, подписи, текст. Методы не содержат проверок.
  */
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 abstract class Screen {
   readonly tabs: TabBar;
@@ -48,7 +47,7 @@ export class AfishaScreen extends Screen {
     return this.page.getByRole("radio", { name: label, exact: true });
   }
   event(title: string): Locator {
-    return this.page.getByRole("link", { name: new RegExp(`^${escape(title)}\\.`) });
+    return this.page.getByRole("link", { name: `${title}.` });
   }
   async filterByType(label: string) {
     await this.step(`Формат «${label}»`, () => this.type(label).click());
@@ -134,7 +133,7 @@ export class TicketsScreen extends Screen {
     return this;
   }
   ticket(eventTitle: string): Locator {
-    return this.page.getByRole("button", { name: new RegExp(`^${escape(eventTitle)}, `) });
+    return this.page.getByRole("button", { name: `${eventTitle}, ` });
   }
 }
 

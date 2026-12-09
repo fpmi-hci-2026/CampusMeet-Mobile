@@ -54,8 +54,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Pick the CampusMeet-Server branch (same name if it exists, else main)
         id: server
+        env:
+          BRANCH: ${{ vars.SERVER_REF || github.head_ref || github.ref_name }}
         run: |
-          branch="${{ vars.SERVER_REF || github.head_ref || github.ref_name }}"
+          branch="$BRANCH"
           if git ls-remote --exit-code --heads https://github.com/fpmi-hci-2026/CampusMeet-Server.git "$branch" > /dev/null; then echo "ref=$branch" >> "$GITHUB_OUTPUT"; else echo "ref=main" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
